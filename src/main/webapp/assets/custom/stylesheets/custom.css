@@ -1,0 +1,189 @@
+/******** Café Kom palette ********/
+:root,
+[data-bs-theme="light"] {
+  --ck-brown: #824B2D;      /* logo cup: primary */
+  --ck-brown-dark: #3B2012; /* pressed states, text on orange */
+  --ck-orange: #FCAE42;     /* logo steam: hover and highlight */
+  --ck-amber: #9A5B0B;      /* readable orange for link hover */
+  --ck-cream: #FFF1DC;      /* soft hover for rows and menus */
+
+  --bs-primary: #FCAE42;
+  --bs-primary-rgb: 252, 174, 66;
+  --bs-link-color: #824B2D;
+  --bs-link-color-rgb: 130, 75, 45;
+  --bs-link-hover-color: #9A5B0B;
+  --bs-link-hover-color-rgb: 154, 91, 11;
+  --bs-focus-ring-color: rgba(252, 174, 66, .45);
+}
+
+/* About logo replacement */
+img[class*="_logo_gqrz8"] {
+  box-sizing: border-box;
+  background: url(../../../img/axelor-signin.png) center / contain no-repeat;
+  width: 180px;
+  height: 228px;
+  padding-left: 180px;
+}
+
+/* Login screen logo */
+img[class*="_logo_103k7"],
+img[class*="_logo_"] {
+  width: 160px !important;
+  height: 200px !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  object-fit: contain;
+}
+
+/* About SDK replacement */
+[class*="_mt-4_"] h5 {
+  visibility: hidden;
+  position: relative;
+}
+
+[class*="_mt-4_"] h5::after {
+  visibility: visible;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  content: "App SDK";
+}
+
+/******** Hide Axelor copyright and links ********/
+[class*="_modal-body_"] > [class*="_text-center_"] > div:nth-child(2) [class*="_d-flex_"] a:nth-child(2),
+[class*="_modal-body_"] > [class*="_text-center_"] [class*="_mt-4_"] ~ div > p span[style*="font-size: small"],
+[class*="_modal-body_"] > [class*="_text-center_"] [class*="_mt-4_"] ~ div > p:last-of-type,
+[class*="_modal-body_"] > [class*="_text-center_"] [class*="_mt-4_"] ~ div > [class*="_d-flex_"],
+[class*="_modal-body_"] > [class*="_text-center_"] ~ * [class*="_mt-3_"],
+[class*="_modal-body_"] [class*="_mt-3_"] {
+  display: none !important;
+}
+
+/******** Login form centering (fixed - no double margin) ********/
+body:has(input[type="password"]) {
+  min-height: 100dvh;
+  margin: 0;
+}
+
+[class*="_mt-5_"]:has(input[type="password"]) {
+  margin-top: max(24px, calc(50vh - 260px)) !important;
+  margin-bottom: 24px !important;
+}
+
+/******** Buttons (Sign in = logo yellow #FCAE42; app primaries stay usable) ********/
+button[type="submit"],
+input[type="submit"],
+button[class*="_btn-primary_"],
+[class*="_btn-primary_"],
+.btn-primary,
+.ax-primary-btn {
+  --bs-btn-color: #3B2012;
+  --bs-btn-bg: #FCAE42;
+  --bs-btn-border-color: #FCAE42;
+  --bs-btn-hover-color: #3B2012;
+  --bs-btn-hover-bg: #e5962b;
+  --bs-btn-hover-border-color: #e5962b;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #824B2D;
+  --bs-btn-active-border-color: #824B2D;
+  background-color: #FCAE42 !important;
+  border-color: #FCAE42 !important;
+  color: #3B2012 !important;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover,
+button[class*="_btn-primary_"]:hover,
+[class*="_btn-primary_"]:hover,
+.btn-primary:hover,
+.ax-primary-btn:hover,
+.btn-outline-primary:hover {
+  background-color: #e5962b !important;
+  border-color: #e5962b !important;
+  color: #3B2012 !important;
+}
+
+button[type="submit"]:active,
+input[type="submit"]:active,
+button[class*="_btn-primary_"]:active,
+.btn-primary:active,
+.ax-primary-btn:active {
+  background-color: #824B2D !important;
+  border-color: #824B2D !important;
+  color: #fff !important;
+}
+
+.btn-outline-primary {
+  color: var(--ck-brown) !important;
+  border-color: var(--ck-brown) !important;
+}
+
+/******** Inputs ********/
+[class*="_input_"],
+.form-control,
+input[type="text"],
+input[type="password"] {
+  --ax-input-focus-border: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[class*="_input_"]:focus,
+.form-control:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none !important;
+  border-color: var(--ck-orange) !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+.form-check-input:checked {
+  background-color: var(--ck-brown) !important;
+  border-color: var(--ck-brown) !important;
+}
+
+/******** Links ********/
+[class*="_link-primary_"],
+[class*="_link-primary_"] a,
+.text-primary,
+.btn-link {
+  color: var(--ck-brown) !important;
+}
+
+[class*="_link-primary_"]:hover,
+a[class*="_link-primary_"]:hover,
+.text-primary:hover,
+.btn-link:hover {
+  color: var(--ck-amber) !important;
+}
+
+/******** Inside the app: menus, tabs, tables ********/
+.nav-link:hover,
+.dropdown-item:hover,
+.dropdown-item:focus,
+.list-group-item-action:hover {
+  background-color: var(--ck-cream) !important;
+  color: var(--ck-brown-dark) !important;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link,
+.dropdown-item.active,
+.dropdown-item:active,
+.page-item.active .page-link {
+  background-color: var(--ck-brown) !important;
+  border-color: var(--ck-brown) !important;
+  color: #fff !important;
+}
+
+.table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: var(--ck-cream);
+}
