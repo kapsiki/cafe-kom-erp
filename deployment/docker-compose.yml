@@ -16,7 +16,7 @@ services:
       - axelor-network
 
   axelor-app:
-    image: ghcr.io/kapsiki/kapsiki-transit-test:latest
+    image: ghcr.io/kapsiki/cafe-kom-erp:latest
     platform: linux/amd64
     container_name: axelor-app
     depends_on:
